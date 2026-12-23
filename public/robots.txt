@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://compass-consulting.vercel.app/sitemap-index.xml
+Sitemap: https://compass-consulting-two.vercel.app/sitemap-index.xml

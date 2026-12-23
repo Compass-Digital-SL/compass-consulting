@@ -35,7 +35,7 @@ if (want('html')) {
     ok(title && !seen.title[title], `${p} title missing or repeated`); seen.title[title] = p;
     ok(desc?.length > 40 && !seen.desc[desc], `${p} description missing or repeated`); seen.desc[desc] = p;
     ok((h.match(/<h1[\s>]/g) ?? []).length === 1, `${p} needs exactly one h1`);
-    ok(h.includes(`rel="canonical" href="https://compass-consulting.vercel.app${p}"`), `${p} canonical`);
+    ok(h.includes(`rel="canonical" href="https://compass-consulting-two.vercel.app${p}"`), `${p} canonical`);
     const og = h.match(/og:image" content="https:\/\/[^/]+(.*?)"/)?.[1]; ok(og && existsSync(join(root, og)), `${p} og image ${og}`);
     ok(!/<img(?![^>]*\salt)/.test(h), `${p} image without alt`);
     ok(!/<img(?![^>]*\swidth=)/.test(h), `${p} image without size`);

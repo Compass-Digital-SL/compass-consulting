@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://compass-consulting.vercel.app',
+  site: 'https://compass-consulting-two.vercel.app',
   trailingSlash: 'always',
   integrations: [sitemap()],
   // Keep scripts in files so the content security policy in vercel.json can stay strict.
