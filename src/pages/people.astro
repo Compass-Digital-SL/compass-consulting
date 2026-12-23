@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Talk from '../components/Talk.astro';
+import Draft from '../components/Draft.astro';
+import { people } from '../data/people';
+---
+<Base title="Our people" description="The consultants behind Compass Consulting. Profiles will be added once the firm confirms names, roles and backgrounds.">
+  <PageHead label="Our people" title="The person you meet should be the person who does the work" lead="Each profile will say what someone has done, what they are good at and which questions they enjoy.">
+    <div class="d"><Draft>No team details have been supplied. The entries below are empty templates, not real people.</Draft></div></PageHead>
+  <ul class="wrap list">{people.map((p) => (
+    <li><div class="who"><h2>{p.name || 'Name to be confirmed'}</h2><p class="label">{p.role}</p></div>
+      <div>{p.bio ? <p>{p.bio}</p> : <p class="quiet">A short biography goes here: relevant experience, professional background and the kind of work this person leads. A photograph can be added once supplied.</p>}
+      {p.specialisms.length > 0 && <p class="small">{p.specialisms.join(', ')}</p>}</div></li>))}</ul>
+  <Talk title="Prefer to talk first?" text="You do not need to choose a person. Tell us the question and we will suggest who should answer it." />
+</Base>
+<style>
+  .d { margin-top: 1.75rem; } .list { padding-bottom: var(--band); } li { display: grid; gap: 1rem 2rem; padding-block: 2.25rem; border-top: 1px solid var(--line); } li > div > p { max-width: 56ch; } .who .label { margin-top: .5rem; }
+  h2 { font-size: var(--t-m); } @media (min-width: 62rem) { li { grid-template-columns: 5fr 7fr; } }
+</style>

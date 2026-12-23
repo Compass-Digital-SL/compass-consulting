@@ -1,0 +1,63 @@
+---
+import { nav, site } from '../data/site';
+import Mark from './Mark.astro';
+const here = Astro.url.pathname;
+const current = (href: string) => (href === '/' ? here === '/' : here.startsWith(href)) ? 'page' : undefined;
+---
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label={`${site.name}, home`}><Mark /><span>{site.name}</span></a>
+    <nav class="links" aria-label="Main">
+      <ul>{nav.map((n) => <li><a href={n.href} aria-current={current(n.href)}>{n.label}</a></li>)}</ul>
+    </nav>
+    <a class="btn book" href="/contact/">Book a consultation</a>
+    <button class="menu" type="button" aria-haspopup="dialog" aria-controls="menu" data-open><span aria-hidden="true"></span>Menu</button>
+  </div>
+</header>
+<dialog id="menu" class="dark" aria-label="Menu">
+  <div class="mtop"><a class="brand" href="/" aria-label={`${site.name}, home`}><Mark /><span>{site.name}</span></a><button type="button" class="close" data-close>Close</button></div>
+  <nav aria-label="Mobile">
+    <ul>{nav.map((n) => <li><a href={n.href} aria-current={current(n.href)}>{n.label}</a></li>)}</ul>
+  </nav>
+  <a class="btn" href="/contact/">Book a consultation</a>
+</dialog>
+<noscript><style is:inline>.menu{display:none!important}@media(max-width:74.99rem){.links{display:block!important}.bar{flex-wrap:wrap;height:auto!important;padding-block:1rem}.links ul{flex-wrap:wrap}}  :global(html:has(dialog[open])) { overflow: hidden; }
+</style></noscript>
+
+<style>
+  .top { position: sticky; top: 0; z-index: 20; background: var(--ivory); border-bottom: 1px solid var(--line); view-transition-name: top; }
+  .bar { display: flex; align-items: center; gap: 1.5rem; height: var(--head); }
+  .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; font: 400 1.5rem/1 var(--serif); white-space: nowrap; margin-right: auto; padding-block: .4rem; }
+  .links { display: none; }
+  .links ul { display: flex; gap: clamp(1rem, 1.7vw, 1.9rem); }
+  .links a { text-decoration: none; font-size: .975rem; font-weight: 500; padding-block: .6rem; background: linear-gradient(var(--brass), var(--brass)) 0 calc(100% - .25rem) / 0 2px no-repeat; transition: background-size .35s var(--ease); white-space: nowrap; }
+  .links a:hover, .links a[aria-current] { background-size: 100% 2px; }
+  .book { display: none; min-height: 2.75rem; padding: .6rem 1.15rem; font-size: .975rem; white-space: nowrap; }
+  .menu { display: inline-flex; align-items: center; gap: .7rem; min-height: 2.75rem; background: none; border: 0; padding: 0 .25rem; font-weight: 600; cursor: pointer; }
+  .menu span { width: 1.5rem; height: .5rem; border-block: 1.5px solid; }
+  @media (min-width: 40rem) { .book { display: inline-flex; } }
+  @media (min-width: 75rem) { .links { display: block; } .menu { display: none; } }
+
+  dialog { margin: 0 0 0 auto; width: min(100%, 30rem); height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0 var(--gut) 2rem; overflow-y: auto; overscroll-behavior: contain; }
+  dialog[open] { display: flex; flex-direction: column; }
+  dialog::backdrop { background: rgb(23 33 43 / .55); }
+  .mtop { display: flex; align-items: center; min-height: var(--head); }
+  .close { min-height: 2.75rem; background: none; border: 0; font-weight: 600; cursor: pointer; padding: 0 .25rem; }
+  dialog nav { margin-block: auto; padding-block: 1.5rem; }
+  dialog li a { display: block; padding-block: .55rem; font: 400 clamp(2rem, 9vw, 2.6rem)/1.15 var(--serif); text-decoration: none; }
+  dialog li a[aria-current], dialog li a:hover { color: var(--brass); }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog { transform: translateX(100%); transition: transform .4s var(--ease), overlay .4s allow-discrete, display .4s allow-discrete; }
+    dialog[open] { transform: none; } @starting-style { dialog[open] { transform: translateX(100%); } }
+  }
+  :global(html:has(dialog[open])) { overflow: hidden; }
+</style>
+<script>
+  const d = document.querySelector<HTMLDialogElement>('#menu')!;
+  document.querySelector('[data-open]')!.addEventListener('click', () => d.showModal());
+  d.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (t === d || t.closest('[data-close], a')) d.close();
+  });
+  matchMedia('(min-width: 75rem)').addEventListener('change', () => d.close());
+</script>

@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ContactList from '../components/ContactList.astro';
+import Faq from '../components/Faq.astro';
+import { services } from '../data/services';
+import { industries } from '../data/industries';
+const sizes = ['Just me', '2 to 10 people', '11 to 50 people', '51 to 200 people', 'More than 200 people'];
+---
+<Base title="Contact" description="Tell Compass Consulting where your business is today and what you want to achieve next. Request a first consultation." trail={[]}>
+  <PageHead label="Contact" title="Where is your business today?" lead="Tell us what is happening and what you would like to happen next. A few honest sentences are enough." />
+  <div class="wrap grid">
+    <div class="main">
+      <form id="enquiry" method="post" aria-labelledby="form-title">
+        <h2 id="form-title" class="sr">Consultation enquiry</h2>
+        <p class="demo"><strong>This form is a demonstration.</strong> It checks your answers, but it does not send or store them. No one will receive your enquiry.</p>
+        <noscript><p class="demo">The demonstration needs JavaScript, which is switched off in this browser.</p></noscript>
+        <div class="errors" data-errors tabindex="-1" hidden><h3>Please check these answers</h3><ul></ul></div>
+
+        <fieldset><legend>What you would like to discuss</legend>
+          <div class="f full"><label for="area">Consulting area of interest</label>
+            <select id="area" name="area" required data-msg="Choose an area, or “Not sure yet”."><option value="">Choose one</option>{services.map((s) => <option value={s.slug}>{s.name}</option>)}<option value="unsure">Not sure yet</option></select></div>
+          <div class="f full"><label for="challenge">Main business challenge</label><p class="hint" id="challenge-h">What is happening, and since when?</p>
+            <textarea id="challenge" name="challenge" rows="4" required maxlength="2000" data-hint="challenge-h" data-msg="Describe the challenge in a sentence or two."></textarea></div>
+          <div class="f full"><label for="outcome">Desired outcome <span>(optional)</span></label><p class="hint" id="outcome-h">What would be different if this went well?</p><textarea id="outcome" name="outcome" rows="3" maxlength="2000" data-hint="outcome-h"></textarea></div>
+        </fieldset>
+
+        <fieldset><legend>Your business</legend>
+          <div class="f full"><label for="company">Company name</label><input id="company" name="company" autocomplete="organization" required maxlength="120" data-msg="Enter your company name." /></div>
+          <div class="f"><label for="industry">Industry <span>(optional)</span></label><select id="industry" name="industry"><option value="">Choose one</option>{industries.map((i) => <option>{i.name}</option>)}<option>Another industry</option></select></div>
+          <div class="f"><label for="size">Company size <span>(optional)</span></label><select id="size" name="size"><option value="">Choose one</option>{sizes.map((s) => <option>{s}</option>)}</select></div>
+        </fieldset>
+
+        <fieldset><legend>How to reach you</legend>
+          <div class="f full"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required maxlength="120" data-msg="Enter your full name." /></div>
+          <div class="f"><label for="email">Business email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required maxlength="200" data-msg="Enter an email address, such as name@company.com." /></div>
+          <div class="f"><label for="phone">Phone number <span data-phone-note>(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" pattern={String.raw`[0-9+\(\)\-\s]{6,}`} data-msg="Enter a phone number with at least 6 digits, or choose another contact method." /></div>
+          <div class="f full" role="radiogroup" aria-labelledby="method-l"><span class="lab" id="method-l">Preferred contact method</span><div class="radios">{['Email', 'Phone', 'Video call'].map((m, i) => <label><input type="radio" name="method" value={m} checked={i === 0} /><span>{m}</span></label>)}</div></div>
+          <div class="f full"><label for="more">Additional information <span>(optional)</span></label><textarea id="more" name="more" rows="3" maxlength="2000"></textarea></div>
+        </fieldset>
+        <button class="btn" type="submit" disabled>Send enquiry (demo)</button>
+        <p class="small quiet">Please leave out confidential information. See the <a href="/privacy/">privacy policy</a>.</p>
+      </form>
+      <div class="done" data-done tabindex="-1" hidden>
+        <h2>Your answers are complete. Nothing was sent.</h2>
+        <p>This is a demonstration form, so your enquiry has not been delivered and no one will reply. On the live site, this is where you would see confirmation that the firm has received it.</p>
+        <p>Your answers are still on this page if you want to copy them.</p>
+        <button class="btn line" type="button" data-back>Return to my answers</button>
+      </div>
+    </div>
+    <aside aria-label="Contact details">
+      <h2>Contact details</h2><ContactList />
+      <h2>A first conversation</h2>
+      <ol><li>You describe the situation in your own words.</li><li>We ask questions until the real decision is clear.</li><li>Together we settle whether outside help would be useful.</li></ol>
+      <p class="draft"><span>Draft. Contact details, response times and the consultation format are to be confirmed by the firm.</span></p>
+    </aside>
+  </div>
+  <section class="band stone" aria-labelledby="faq-title"><div class="wrap split"><p class="label">Before you write</p><div><h2 id="faq-title" class="fh">Questions people ask first</h2><Faq /></div></div></section>
+</Base>
+<style>
+  .grid { display: grid; gap: 4rem; padding-bottom: var(--band); } .demo { padding: 1.1rem 1.3rem; border: 1px solid var(--brass); background: #FBFAF6; max-width: 46rem; } .demo + .demo { margin-top: 1rem; }
+  form { max-width: 46rem; } fieldset { display: grid; gap: 1.5rem 1.75rem; margin-top: 3rem; } legend { font: 400 var(--t-m)/1.15 var(--serif); padding: 0 0 .4rem; } .f { min-width: 0; }
+  label, .lab { font-weight: 600; } .f > label, .lab { display: block; } label span[data-phone-note], .f > label span { font-weight: 400; color: var(--slate-text); } .hint { color: var(--slate-text); font-size: .9375rem; }
+  input:not([type='radio']), select, textarea { display: block; width: 100%; min-height: 3.25rem; margin-top: .5rem; padding: .75rem .95rem; border: 1px solid #7C868D; border-radius: 0; background-color: #fff; transition: border-color .2s; } textarea { resize: vertical; line-height: 1.5; }
+  select { appearance: none; padding-right: 2.75rem; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2317212B' stroke-width='1.6'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") right 1rem center no-repeat; }
+  :is(input, select, textarea):hover { border-color: var(--ink); } :is(input, select, textarea):focus-visible { outline-offset: 0; border-color: var(--ink); }
+  :is(input, select, textarea)[aria-invalid='true'] { border-color: var(--error); box-shadow: inset 0 0 0 1px var(--error); }
+  form :global(.err) { color: var(--error); font-weight: 500; font-size: .9375rem; margin-top: .45rem; }
+  .radios { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .6rem; } .radios label { display: flex; align-items: center; gap: .7rem; min-height: 3rem; padding: .6rem 1.2rem .6rem 1rem; border: 1px solid #7C868D; background: #fff; font-weight: 500; cursor: pointer; } .radios label:has(:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); } .radios input { accent-color: var(--ink); width: 1.1rem; height: 1.1rem; margin: 0; } .radios label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; } .radios :focus-visible { outline: 0; }
+  .btn { margin-top: 2.5rem; } .btn:disabled { opacity: .55; cursor: not-allowed; } form > .small { margin-top: 1rem; }
+  .errors { margin-top: 1.5rem; padding: 1.25rem 1.4rem; border: 1px solid var(--error); background: #FBF3F0; } .errors h3 { font: 600 1.05rem/1.4 var(--sans); } .errors :global(a) { display: inline-block; padding-block: .25rem; color: var(--error); text-underline-offset: .2em; }
+  .done { max-width: 40rem; padding: clamp(1.75rem, 4vw, 3.5rem); background: var(--ink); color: var(--ivory); } .done p { margin-top: 1.1rem; } .done h2 { font-size: var(--t-m); } .done .btn { border-color: var(--line-dark); color: var(--ivory); } .done .btn:hover { background: var(--ivory); color: var(--ink); } .done:focus { outline: none; } .errors:focus { outline: 2px solid var(--error); outline-offset: 3px; }
+  aside h2 { font: 400 var(--t-s)/1.2 var(--serif); margin-bottom: 1rem; } aside :global(dl) + h2 { margin-top: 2.75rem; } aside ol { counter-reset: a; } aside ol li { counter-increment: a; display: grid; grid-template-columns: 2rem 1fr; padding-block: .8rem; border-top: 1px solid var(--line); } aside ol li::before { content: counter(a); font: 400 1.25rem/1.3 var(--serif); color: #7D6530; } aside .draft { margin-top: 1.5rem; }
+  .fh { margin-bottom: 2.5rem; } [hidden] { display: none; }
+  @media (min-width: 40rem) { fieldset { grid-template-columns: 1fr 1fr; } .full, legend { grid-column: 1 / -1; } }
+  @media (min-width: 62rem) { .grid { grid-template-columns: 8fr 4fr; column-gap: clamp(3rem, 7vw, 8rem); align-items: start; } aside { position: sticky; top: calc(var(--head) + 2rem); } }
+</style>
+<script>
+  type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+  const form = document.querySelector<HTMLFormElement>('#enquiry')!;
+  const box = form.querySelector<HTMLElement>('[data-errors]')!, done = document.querySelector<HTMLElement>('[data-done]')!;
+  const fields = [...form.querySelectorAll<Field>('.f > input, .f > select, .f > textarea')];
+  const phone = form.querySelector<HTMLInputElement>('#phone')!, note = form.querySelector<HTMLElement>('[data-phone-note]')!;
+  const describe = (f: Field, err: boolean) => {
+    const ids = [f.dataset.hint, err ? `${f.id}-e` : ''].filter(Boolean).join(' ');
+    if (ids) f.setAttribute('aria-describedby', ids); else f.removeAttribute('aria-describedby');
+  };
+
+  form.noValidate = true;                                   // our messages replace the browser's
+  form.querySelector<HTMLButtonElement>('[type=submit]')!.disabled = false;
+  fields.forEach((f) => describe(f, false));
+  // A link such as /contact/?area=strategy-and-growth preselects the area. Nothing personal goes in a URL.
+  const area = form.querySelector<HTMLSelectElement>('#area')!, want = new URLSearchParams(location.search).get('area');
+  if (want && [...area.options].some((o) => o.value === want)) area.value = want;
+
+  const check = (f: Field) => {
+    const empty = f.required && !f.value.trim(), bad = empty || !f.checkValidity();
+    document.getElementById(`${f.id}-e`)?.remove();
+    f.toggleAttribute('aria-invalid', false); describe(f, bad);
+    if (bad) {
+      f.setAttribute('aria-invalid', 'true');
+      const p = document.createElement('p'); p.className = 'err'; p.id = `${f.id}-e`; p.textContent = f.dataset.msg ?? 'Check this answer.'; f.after(p);
+    }
+    return !bad;
+  };
+  fields.forEach((f) => {
+    f.addEventListener('blur', () => { if (f.value.trim() || f.hasAttribute('aria-invalid')) check(f); });
+    f.addEventListener('input', () => { if (f.hasAttribute('aria-invalid')) check(f); });
+  });
+  form.addEventListener('change', () => {
+    phone.required = new FormData(form).get('method') === 'Phone';
+    note.hidden = phone.required;
+    if (!phone.required && phone.hasAttribute('aria-invalid')) check(phone);
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const wrong = fields.filter((f) => !check(f));
+    box.hidden = !wrong.length;
+    const list = box.querySelector('ul')!; list.replaceChildren();
+    if (wrong.length) {
+      for (const f of wrong) {
+        const li = document.createElement('li'), a = document.createElement('a');
+        a.href = `#${f.id}`; a.textContent = f.dataset.msg ?? f.name;
+        a.addEventListener('click', (ev) => { ev.preventDefault(); f.focus(); }); li.append(a); list.append(li);
+      }
+      box.focus(); return;
+    }
+    // Demo only: there is no backend. To go live, post the form data to your endpoint here and
+    // show a "received" message only after the server confirms it. See README, "Enquiry form".
+    form.hidden = true; done.hidden = false; done.focus();
+  });
+  document.querySelector('[data-back]')!.addEventListener('click', () => { done.hidden = true; form.hidden = false; area.focus(); });
+</script>

@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Pic from '../components/Pic.astro';
+import Talk from '../components/Talk.astro';
+import Draft from '../components/Draft.astro';
+import { principles } from '../data/principles';
+---
+<Base title="About" description="Why Compass Consulting exists, the principles behind the work and what owners and leadership teams can expect from it." image="colonnade" imageAlt="Plaster model of a colonnade with light between the columns" >
+  <PageHead label="About" title="A clear view is worth more than a loud opinion" lead="Compass Consulting is for people who carry the decision: owners, directors and the teams around them." />
+  <section class="wrap story">
+    <div class="frame unveil"><Pic name="colonnade" alt="Plaster model of a long colonnade with light falling between the columns and a brass sphere on the floor" sizes="(min-width: 62rem) 40vw, 92vw" eager /></div>
+    <div class="prose"><h2>Why the firm is called Compass</h2><p>A compass does not tell you where to go. It gives you one thing you can rely on, so that the choice of direction is properly yours.</p><p>That is a fair description of useful consulting. The people who run a business know it better than any adviser will. What they often lack is distance, time, and someone in the room with nothing to defend.</p><p>So the work is to help you see the position clearly, compare the ways forward and settle on one. Then to stay close enough to notice when the facts change.</p>
+      <Draft>The firm’s history, ownership and founding story have not been supplied. They belong here once confirmed.</Draft></div>
+  </section>
+  <section class="band dark navy" aria-labelledby="pr"><div class="wrap"><h2 id="pr">Six principles we work by</h2><dl>{principles.map((p) => <div class="rise"><dt>{p.name}</dt><dd>{p.text}</dd></div>)}</dl></div></section>
+  <section class="band wrap links" aria-label="More about the firm">
+    <a href="/people/"><h2>Our people</h2><p>Who you would be working with.</p><span class="go">See the team page</span></a>
+    <a href="/how-we-think/"><h2>How we think</h2><p>Three illustrative problems, worked through from start to finish.</p><span class="go">Read the illustrations</span></a>
+  </section>
+  <Talk />
+</Base>
+<style>
+  .story { display: grid; gap: 2.5rem; padding-bottom: var(--band); } .story .frame { aspect-ratio: 4 / 5; } .prose h2 { margin-top: 0; font-size: var(--t-l); }
+  dl { display: grid; margin-top: clamp(2.5rem, 5vw, 4.5rem); } dl > div { display: grid; gap: .5rem 2rem; padding-block: 1.6rem; border-top: 1px solid var(--line-dark); } dt { font: 400 var(--t-m)/1.15 var(--serif); } dd { color: #D5D9DB; max-width: 54ch; }
+  .links { display: grid; gap: 3rem; } .links a { text-decoration: none; } .links p { margin: .8rem 0 1.1rem; color: var(--slate-text); }
+  @media (min-width: 48rem) { .links { grid-template-columns: 1fr 1fr; } } @media (min-width: 62rem) { .story { grid-template-columns: 5fr 6fr; column-gap: clamp(3rem, 7vw, 8rem); align-items: center; } dl > div { grid-template-columns: 5fr 7fr; } }
+</style>

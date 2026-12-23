@@ -1,0 +1,25 @@
+---
+import { faqs } from '../data/faqs';
+import { site } from '../data/site';
+---
+<div class="faq">
+  {faqs.map((f) => (
+    <details name="faq">
+      <summary><span>{f.q}</span><i aria-hidden="true"></i></summary>
+      <div><p>{f.a}</p>{site.showDraftNotes && <p class="draft"><span>Draft answer. To confirm: {f.confirm}.</span></p>}</div>
+    </details>
+  ))}
+</div>
+<style>
+  details { border-top: 1px solid var(--line); } details:last-child { border-bottom: 1px solid var(--line); }
+  summary { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding-block: 1.35rem; cursor: pointer; list-style: none; font: 400 var(--t-s)/1.3 var(--serif); }
+  summary::-webkit-details-marker { display: none; }
+  i { flex: none; width: 1rem; height: 1rem; align-self: center; background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat; transition: background-size .3s var(--ease); }
+  details[open] i { background-size: 100% 1.5px, 1.5px 0; }
+  details div { padding: 0 3rem 1.75rem 0; max-width: 62ch; } .draft { margin-top: 1rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) {
+      details { interpolate-size: allow-keywords; } details::details-content { height: 0; overflow: clip; transition: height .35s var(--ease), content-visibility .35s allow-discrete; } details[open]::details-content { height: auto; }
+    }
+  }
+</style>

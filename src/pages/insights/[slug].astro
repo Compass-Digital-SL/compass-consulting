@@ -1,0 +1,29 @@
+---
+import { getCollection, render as renderPost } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import Talk from '../../components/Talk.astro';
+import Draft from '../../components/Draft.astro';
+import { minutes, longDate } from '../../scripts/article';
+import { serviceBySlug } from '../../data/services';
+export async function getStaticPaths() { const all = await getCollection('insights'); return all.map((p) => ({ params: { slug: p.id }, props: { p, more: all.filter((x) => x.id !== p.id).slice(0, 3) } })); }
+const { p, more } = Astro.props;
+const { Content } = await renderPost(p);
+const d = p.data, s = serviceBySlug(d.service);
+---
+<Base title={d.title} description={d.summary} image={d.image} imageAlt={d.alt} type="article" published={d.date} trail={[{ name: 'Insights', href: '/insights/' }, { name: d.title, href: `/insights/${p.id}/` }]}>
+  <article>
+    <header class="wrap"><h1>{d.title}</h1><p class="lead">{d.summary}</p>
+      <dl><div><dt>Category</dt><dd>{d.category}</dd></div><div><dt>Published</dt><dd><time datetime={d.date.toISOString()}>{longDate(d.date)}</time></dd></div><div><dt>Author</dt><dd>{d.author}</dd></div><div><dt>Reading time</dt><dd>{minutes(p.body)} minutes</dd></div></dl></header>
+    <div class="hold"><Pic name={d.image} alt={d.alt} eager /></div>
+    <div class="wrap split body"><div class="side">{d.sample && <Draft>Sample article written for this showcase. It is general information, not professional advice.</Draft>}<p>Related expertise<br /><a href={`/expertise/${s.slug}/`}>{s.name}</a></p></div><div class="prose"><Content /></div></div>
+  </article>
+  <nav class="band wrap split" aria-label="More insights"><p class="label">More insights</p><ul>{more.map((m) => <li><a href={`/insights/${m.id}/`}>{m.data.title}</a></li>)}</ul></nav>
+  <Talk />
+</Base>
+<style>
+  header { padding-block: clamp(2.5rem, 5vw, 5rem) clamp(2.5rem, 4vw, 4rem); } h1 { font-size: clamp(2.5rem, 5.4vw, 5.1rem); max-width: 18ch; } .lead { margin-top: 1.5rem; max-width: 50ch; }
+  dl { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin-top: 2.25rem; font-size: .975rem; } dt { color: var(--slate-text); } dd { font-weight: 600; }
+  .hold :global(img) { width: 100%; height: clamp(16rem, 46vw, 38rem); object-fit: cover; } .body { padding-block: clamp(3rem, 6vw, 6rem) 0; } .side { display: grid; gap: 1.5rem; align-content: start; margin-bottom: 2.5rem; font-size: .975rem; padding-right: 1rem; } .side a { font-weight: 600; text-underline-offset: .3em; text-decoration-color: var(--brass); }
+  li a { display: block; font: 400 var(--t-m)/1.2 var(--serif); padding-block: 1rem; border-bottom: 1px solid var(--line); text-decoration: none; } li a:hover { border-color: var(--brass); }
+</style>

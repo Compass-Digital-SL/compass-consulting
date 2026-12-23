@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Pic from '../../components/Pic.astro';
+import Talk from '../../components/Talk.astro';
+import Draft from '../../components/Draft.astro';
+import { examples } from '../../data/examples';
+---
+<Base title="How we think" description="Three illustrative business problems worked through from context to outcome, showing how Compass Consulting would approach them. Not client work." image="retail" imageAlt={examples[0].alt}>
+  <PageHead label="How we think" title="Three problems, worked through" lead="Case studies belong to clients, and there are none to publish yet. These invented situations show the reasoning instead.">
+    <div class="d"><Draft>Illustrative examples. No client, result or figure on these pages is real.</Draft></div></PageHead>
+  <ul class="wrap">{examples.map((e) => (
+    <li><a class="zoom" href={`/how-we-think/${e.slug}/`}><div class="frame"><Pic name={e.image} alt={e.alt} sizes="(min-width: 62rem) 48vw, 92vw" /></div><div><h2>{e.title}</h2><p class="lead">{e.lead}</p><p class="lesson">{e.lesson}</p><span class="go">Read the illustration</span></div></a></li>))}</ul>
+  <Talk />
+</Base>
+<style>
+  .d { margin-top: 1.75rem; } ul { padding-bottom: var(--band); } li { border-top: 1px solid var(--line); } li a { display: grid; gap: 1.75rem; padding-block: clamp(2.25rem, 4.5vw, 4.5rem); text-decoration: none; } .frame { aspect-ratio: 4 / 3; } .lead { margin-top: 1rem; } .lesson { margin: 1.5rem 0; padding-top: 1.25rem; border-top: 1px solid var(--brass); max-width: 48ch; color: var(--slate-text); }
+  @media (min-width: 62rem) { li a { grid-template-columns: 1fr 1fr; column-gap: clamp(3rem, 6vw, 7rem); align-items: center; } }
+</style>

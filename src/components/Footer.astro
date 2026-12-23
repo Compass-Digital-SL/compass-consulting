@@ -1,0 +1,36 @@
+---
+import { nav, site } from '../data/site';
+import { services } from '../data/services';
+import Mark from './Mark.astro';
+import ContactList from './ContactList.astro';
+const more = [{ label: 'How we think', href: '/how-we-think/' }, { label: 'Our people', href: '/people/' }];
+const year = new Date().getFullYear();
+---
+<footer class="dark">
+  <div class="wrap">
+    <div class="cols">
+      <div class="about">
+        <a class="brand" href="/" aria-label={`${site.name}, home`}><Mark size={40} /><span>{site.name}</span></a>
+        <p>{site.description}</p>
+      </div>
+      <nav aria-label="Expertise"><h2>Expertise</h2><ul>{services.map((s) => <li><a href={`/expertise/${s.slug}/`}>{s.name}</a></li>)}</ul></nav>
+      <nav aria-label="Footer"><h2>Explore</h2><ul>{[...nav.slice(2, 6), ...more, nav[6]].map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul></nav>
+      <div><h2>Contact</h2><ContactList />
+        <h2 class="soc">Social</h2><ul>{site.social.map((s) => <li>{s.url ? <a href={s.url} rel="noopener">{s.label}</a> : <span>{s.label}: to be added</span>}</li>)}</ul></div>
+    </div>
+    <p class="note">This is a showcase website by Compass Digital. Compass Consulting’s services, sectors, people and policies are drafts until the business confirms them, and all worked examples are illustrative.</p>
+    <div class="end"><p>© {year} {site.name}</p><ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms and conditions</a></li></ul></div>
+  </div>
+</footer>
+<style>
+  footer { padding-block: clamp(3.5rem, 6vw, 6rem) 2rem; font-size: 1rem; border-top: 1px solid var(--line-dark); }
+  .cols { display: grid; gap: 2.75rem 2rem; }
+  .brand { display: inline-flex; align-items: center; gap: .8rem; font: 400 1.9rem/1 var(--serif); text-decoration: none; }
+  .about p { margin-top: 1.25rem; max-width: 34ch; color: #C9CFD2; }
+  h2 { font: 600 .9375rem/1.4 var(--sans); color: var(--brass); margin-bottom: .8rem; letter-spacing: 0; } .soc { margin-top: 1.75rem; }
+  li a { display: inline-block; padding-block: .3rem; text-decoration: none; } a:hover { text-decoration: underline; text-underline-offset: .3em; text-decoration-color: var(--brass); }
+  .note { margin-top: clamp(3rem, 5vw, 4.5rem); padding-top: 1.5rem; border-top: 1px solid var(--line-dark); max-width: none; color: #B9C1C6; font-size: .9375rem; }
+  .end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; margin-top: 1rem; color: #B9C1C6; font-size: .9375rem; } .end ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+  @media (min-width: 40rem) { .cols { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 62rem) { .cols { grid-template-columns: 4fr 3fr 2fr 3fr; } }
+</style>

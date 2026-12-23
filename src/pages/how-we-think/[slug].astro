@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Pic from '../../components/Pic.astro';
+import Talk from '../../components/Talk.astro';
+import Draft from '../../components/Draft.astro';
+import { examples } from '../../data/examples';
+import { serviceBySlug } from '../../data/services';
+export const getStaticPaths = () => examples.map((e) => ({ params: { slug: e.slug }, props: { e } }));
+const { e } = Astro.props;
+const s = serviceBySlug(e.service);
+const others = examples.filter((x) => x !== e);
+---
+<Base title={e.title} description={`An illustrative example, not a client. ${e.lead}`} image={e.image} imageAlt={e.alt} trail={[{ name: 'How we think', href: '/how-we-think/' }, { name: e.title, href: `/how-we-think/${e.slug}/` }]}>
+  <PageHead label="Illustrative example" title={e.title} lead={e.lead}><div class="d"><Draft>This situation is invented to show our reasoning. It is not a client and reports no results.</Draft></div></PageHead>
+  <div class="hold"><Pic name={e.image} alt={e.alt} eager /></div>
+  <div class="wrap parts band">
+    <section><h2>Business context</h2><p>{e.context}</p></section>
+    <section><h2>Challenge</h2><p class="say">{e.challenge}</p></section>
+    <section><h2>Consulting approach</h2><ol>{e.approach.map((a) => <li>{a}</li>)}</ol></section>
+    <section><h2>Work delivered</h2><ul>{e.delivered.map((a) => <li>{a}</li>)}</ul></section>
+    <section><h2>What a good outcome looks like</h2><p>{e.outcome}</p></section>
+  </div>
+  <section class="band dark navy"><div class="wrap split"><p class="label">What it shows</p><div><p class="big">{e.lesson}</p><p class="rel">Related expertise: <a href={`/expertise/${s.slug}/`}>{s.name}</a></p></div></div></section>
+  <nav class="band wrap split" aria-label="More illustrations"><p class="label">Keep reading</p><ul class="more">{others.map((o) => <li><a href={`/how-we-think/${o.slug}/`}>{o.title}</a></li>)}</ul></nav>
+  <Talk title="Does part of this sound familiar?" text="Yours will differ in the details that matter. Tell us about them." href={`/contact/?area=${s.slug}`} />
+</Base>
+<style>
+  .d { margin-top: 1.75rem; } .hold :global(img) { width: 100%; height: clamp(18rem, 46vw, 38rem); object-fit: cover; object-position: 50% 70%; }
+  section h2 { font: 600 1rem/1.5 var(--sans); letter-spacing: 0; } .parts section { display: grid; gap: .9rem 2rem; padding-block: 2.25rem; border-top: 1px solid var(--line); font-size: 1.125rem; } .parts section:first-child { border-top: 0; padding-top: 0; } .parts section:last-child { padding-bottom: 0; } .parts p, .parts li { max-width: 60ch; }
+  .parts .say { font: 400 var(--t-m)/1.22 var(--serif); max-width: 36ch; } ol { counter-reset: n; display: grid; gap: 1.4rem; } ol li { counter-increment: n; display: grid; grid-template-columns: 2.5rem 1fr; } ol li::before { content: counter(n); font: 400 1.5rem/1.2 var(--serif); color: #7D6530; } .parts ul li { padding-block: .7rem; border-bottom: 1px solid var(--line); }
+  .big { font: 400 var(--t-l)/1.12 var(--serif); max-width: 24ch; text-wrap: balance; } .rel { margin-top: 2rem; color: #D5D9DB; } .more a { display: block; font: 400 var(--t-m)/1.2 var(--serif); padding-block: .9rem; border-bottom: 1px solid var(--line); text-decoration: none; } .more a:hover { border-color: var(--brass); }
+  @media (min-width: 62rem) { .parts section { grid-template-columns: 3fr 9fr; } }
+</style>

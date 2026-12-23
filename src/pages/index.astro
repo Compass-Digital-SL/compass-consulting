@@ -1,0 +1,188 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Fix from '../components/Fix.astro';
+import Faq from '../components/Faq.astro';
+import Talk from '../components/Talk.astro';
+import Draft from '../components/Draft.astro';
+import { render } from '../scripts/renders';
+import { minutes, longDate } from '../scripts/article';
+import { services, challenges, serviceBySlug } from '../data/services';
+import { industries } from '../data/industries';
+import { principles } from '../data/principles';
+import { examples } from '../data/examples';
+const posts = await getCollection('insights');
+const lead = posts.find((p) => p.data.lead) ?? posts[0];
+const rest = posts.filter((p) => p !== lead);
+const [first, ...others] = examples;
+const wide = render('hero'), tall = render('hero-tall');
+---
+<Base title="Compass Consulting | Better decisions, stronger businesses" description="We help businesses understand their challenges, uncover opportunities and move forward with a clearer direction. Strategy, operations, decisions and change.">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="pic wide"><Picture src={wide} formats={['avif', 'webp']} fallbackFormat="jpg" widths={[1040, 1500, 2000]} sizes="100vw" quality={78} alt="" loading="eager" fetchpriority="high" /></div>
+    <svg class="sights" viewBox="0 0 2000 1125" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <path pathLength="1" d="M1757 380 1187 815 760 1141" /><path pathLength="1" d="M2000 610 1187 815 0 1114" /><path pathLength="1" d="M1187 1125V560" />
+    </svg>
+    <div class="wrap copy">
+      <h1 id="hero-title"><span>Better decisions.</span> <span>Stronger businesses.</span></h1>
+      <p class="lead">We help businesses understand their challenges, uncover opportunities and move forward with a clearer direction.</p>
+      <div class="btns"><a class="btn" href="/contact/">Discuss your business</a><a class="btn line" href="/expertise/">Explore our expertise</a></div>
+    </div>
+    <div class="pic tall"><Picture src={tall} formats={['avif', 'webp']} fallbackFormat="jpg" widths={[420, 640, 900]} sizes="100vw" quality={76} alt="" loading="eager" /></div>
+  </section>
+
+  <section class="position"><div class="wrap split"><p class="label">Clarity for what’s next</p><p class="say">Compass Consulting works with owners and leadership teams at the point where a decision matters and the way forward is not obvious.</p></div></section>
+
+  <section class="band wrap" aria-labelledby="c-title">
+    <div class="head"><p class="label">Where businesses get stuck</p><div><h2 id="c-title">Which of these have you said out loud?</h2></div></div>
+    <ul class="heard">
+      {challenges.map((c) => (
+        <li class="rise"><a href={`/expertise/${c.service}/`}>
+          <p class="quote">{c.say}</p>
+          <div><p>{c.first}</p><span class="go">{serviceBySlug(c.service).name}</span></div>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="band dark navy" aria-labelledby="e-title">
+    <div class="wrap">
+      <div class="head"><p class="label">Expertise</p><div><h2 id="e-title">Four kinds of question we help to settle</h2></div></div>
+      <div class="areas">
+        <ul>
+          {services.map((s) => (
+            <li><a href={`/expertise/${s.slug}/`}><h3>{s.name}</h3><p>{s.line}</p><span class="go">See what it covers</span></a><div class="frame" aria-hidden="true"><Pic name={s.image} alt="" sizes="(min-width: 62rem) 42vw, 90vw" /></div></li>
+          ))}
+        </ul>
+      </div>
+      <Draft>Draft scope. These areas follow the project brief and need to be confirmed by the firm.</Draft>
+    </div>
+  </section>
+
+  <section class="band streets" aria-labelledby="i-title">
+    <div class="wrap"><div class="head"><p class="label">Industries</p><div><h2 id="i-title">Same street, different pressures</h2><p class="lead">The questions repeat from one sector to the next. What makes them hard does not.</p></div></div></div>
+    <div class="street">
+      <div class="pan"><Pic name="street" alt="Plaster model of a street with a workshop, a row of shops, a factory, an office tower and a stepped hotel, and a brass sphere on the pavement" /></div>
+      <ul>{industries.map((i) => <li style={`--x:${i.at}%`}><a href={`/industries/#${i.slug}`}><span class="frame" aria-hidden="true"><Pic name={i.image} alt="" sizes="7rem" /></span><span><strong>{i.name}</strong><em>{i.short}</em></span></a></li>)}</ul>
+    </div>
+    <div class="wrap"><Draft>Sectors the firm may wish to address. They are not a record of past clients.</Draft></div>
+  </section>
+
+  <section class="band dark" aria-labelledby="a-title">
+    <div class="wrap">
+      <div class="head"><p class="label">Our approach</p><div><h2 id="a-title">First, find out where you are</h2><p class="lead">Navigators take a line from three landmarks. Where the lines cross is their position. We do the same with your numbers, your people and your market.</p></div></div>
+      <Fix />
+      <p class="more"><a class="btn line" href="/approach/">See the approach in detail</a></p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="w-title">
+    <div class="wrap why">
+      <div class="frame unveil"><Pic name="colonnade" alt="Plaster model of a long colonnade with light falling between the columns and a brass sphere on the floor" sizes="(min-width: 62rem) 38vw, 92vw" /></div>
+      <div><h2 id="w-title">What you can hold us to</h2>
+        <dl>{principles.map((p) => <div class="rise"><dt>{p.name}</dt><dd>{p.text}</dd></div>)}</dl></div>
+    </div>
+  </section>
+
+  <section class="band stone" aria-labelledby="t-title">
+    <div class="wrap">
+      <div class="head"><p class="label">In place of case studies</p><div><h2 id="t-title">How we think</h2><p class="lead">There are no client stories to publish yet. These situations are invented to show how we would work through a problem.</p></div></div>
+      <article class="case zoom">
+        <div class="frame"><Pic name={first.image} alt={first.alt} sizes="(min-width: 62rem) 55vw, 92vw" /></div>
+        <div><h3><a href={`/how-we-think/${first.slug}/`}>{first.title}</a></h3><p>{first.challenge}</p><p class="lesson">{first.lesson}</p><a class="go" href={`/how-we-think/${first.slug}/`}>Read the illustration<span class="sr">: {first.title}</span></a></div>
+      </article>
+      <ul class="pair">{others.map((o) => <li><a href={`/how-we-think/${o.slug}/`}><h3>{o.title}</h3><p>{o.lead}</p><span class="go">Read the illustration</span></a></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="band wrap split" aria-labelledby="p-title">
+    <p class="label">Our people</p>
+    <div class="folk"><h2 id="p-title">You should know who will be in the room</h2><div><p>Consulting is a decision about people before it is a decision about method. This is where the firm’s consultants will be introduced, with their real names, backgrounds and specialisms.</p><Draft>No team details have been supplied yet, so no one is shown.</Draft><p><a class="go" href="/people/">See how profiles will appear</a></p></div></div>
+  </section>
+
+  <section class="band ruled wrap" aria-labelledby="n-title">
+    <div class="head"><p class="label">Insights</p><div><h2 id="n-title">Useful before you call anyone</h2></div></div>
+    <div class="reads">
+      <a class="big" href={`/insights/${lead.id}/`}><div class="frame"><Pic name={lead.data.image} alt={lead.data.alt} sizes="(min-width: 62rem) 55vw, 92vw" /></div><h3>{lead.data.title}</h3><p>{lead.data.summary}</p><p class="small quiet">{lead.data.category}, {minutes(lead.body)} minute read, <time datetime={lead.data.date.toISOString()}>{longDate(lead.data.date)}</time></p></a>
+      <ul>{rest.map((p) => <li><a href={`/insights/${p.id}/`}><h3>{p.data.title}</h3><p>{p.data.summary}</p><p class="small quiet">{p.data.category}, {minutes(p.body)} minute read</p></a></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="band ruled wrap split" aria-labelledby="f-title">
+    <p class="label">Before you get in touch</p>
+    <div><h2 id="f-title" class="fh">Questions people ask first</h2><Faq /></div>
+  </section>
+
+  <Talk />
+</Base>
+
+<style>
+  /* Hero: the headline is set on the wall of the model */
+  .hero { position: relative; isolation: isolate; }
+  h1 { text-transform: uppercase; } h1 span { display: block; }
+  .copy .lead { margin: 1.5rem 0 2rem; }
+  .pic.wide, .sights { display: none; } .copy { padding-block: 3rem 2.25rem; }
+  .pic :global(img) { width: 100%; object-fit: cover; } .tall :global(img) { aspect-ratio: 1 / 1.08; object-position: 50% 100%; }
+  @media (max-width: 47.99rem) { h1 { font-size: clamp(2.6rem, 13.4vw, 5rem); } }
+  @media (min-width: 48rem) { h1 { font-size: 8.8vw; } .tall :global(img) { aspect-ratio: 4 / 3; } }
+  /* Only landscape screens have enough blank wall to hold the headline */
+  @media (min-width: 48rem) and (min-aspect-ratio: 5 / 4) {
+    .hero { min-height: min(calc(100svh - var(--head)), 62rem); display: grid; }
+    .pic.tall { display: none; } .pic.wide, .sights { display: block; position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+    .pic.wide :global(picture), .pic.wide :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
+    .copy { padding-block: clamp(2.5rem, 7.5vh, 6rem) 14rem; } h1 { font-size: clamp(3.4rem, 7.4vw, 7.75rem); }
+    .sights path { fill: none; stroke: #8E7440; stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: .55; stroke-dasharray: 1; }
+  }
+  @media (min-width: 48rem) and (min-aspect-ratio: 5 / 4) and (prefers-reduced-motion: no-preference) {
+    .sights path { animation: sight 1.8s .35s cubic-bezier(.6, 0, .2, 1) backwards; } .sights path:nth-child(2) { animation-delay: .6s; } .sights path:nth-child(3) { animation-delay: .85s; }
+  }
+  @keyframes sight { from { stroke-dashoffset: 1; } }
+
+  .position { background: var(--ink); color: var(--ivory); padding-block: clamp(2.5rem, 4.5vw, 4rem); }
+  .position .label { color: var(--brass); padding-top: .5em; } .say { font: 400 var(--t-m)/1.24 var(--serif); max-width: 34ch; text-wrap: balance; }
+  @media (max-width: 61.99rem) { .position .say { margin-top: .75rem; } }
+
+  .heard li { border-top: 1px solid var(--line); } .heard li:last-child { border-bottom: 1px solid var(--line); }
+  .heard a { display: grid; gap: .9rem 2rem; padding-block: clamp(1.6rem, 2.6vw, 2.4rem); text-decoration: none; }
+  .quote { font: 400 var(--t-m)/1.14 var(--serif); max-width: 24ch; transition: transform .5s var(--ease); } .heard div { display: grid; gap: .8rem; justify-items: start; color: var(--slate-text); } .heard .go { color: var(--ink); }
+  @media (min-width: 62rem) { .heard a { grid-template-columns: 7fr 5fr; align-items: center; } .heard a:hover .quote { transform: translateX(1rem); } }
+
+  .areas { position: relative; margin-bottom: 2rem; } .areas li { border-top: 1px solid var(--line-dark); } .areas a { display: block; text-decoration: none; padding-block: 1.75rem 1.25rem; }
+  .areas h3 { font-size: var(--t-l); } .areas p { margin: .7rem 0 1rem; color: #D5D9DB; max-width: 44ch; } .areas .frame { aspect-ratio: 4 / 3; margin-bottom: 2rem; }
+  @media (min-width: 62rem) {
+    .areas { min-height: 38rem; } .areas li { width: 50%; } .areas a { padding-block: 1.9rem; }
+    .areas .frame { position: absolute; right: 0; top: 0; bottom: 0; width: 43%; height: 100%; aspect-ratio: auto; margin: 0; opacity: 0; transition: opacity .55s; pointer-events: none; }
+    .areas li:first-child .frame { opacity: 1; } .areas ul:has(a:hover, a:focus-visible) .frame { opacity: 0; }
+    .areas ul li:has(a:hover, a:focus-visible) .frame { opacity: 1; } .areas h3 { transition: color .3s; } .areas a:hover h3 { color: #D9BF88; }
+  }
+
+  .street ul { padding-inline: var(--gut); } .pan { display: none; } .street a { text-decoration: none; } .street strong { display: block; font: 400 var(--t-s)/1.2 var(--serif); } .street em { font-style: normal; color: var(--slate-text); font-size: .975rem; }
+  .street li a { display: flex; gap: 1.1rem; align-items: center; padding-block: .9rem; border-top: 1px solid var(--line); } .street li .frame { width: 6.5rem; aspect-ratio: 4 / 3; flex: none; }
+  .streets :global(.draft) { margin-top: 2.25rem; }
+  @media (min-width: 62rem) {
+    .pan { display: block; } .pan :global(img) { width: 100%; aspect-ratio: 2400 / 834; object-fit: cover; }
+    .street ul { position: relative; height: 6.5rem; padding: 0; } .street li { position: absolute; left: var(--x); top: 0; width: 17%; transform: translateX(-50%); } .street li .frame { display: none; }
+    .street li a { border: 0; justify-content: center; text-align: center; padding-top: 2.4rem; }
+    .street li::before { content: ''; position: absolute; left: 50%; top: 0; height: 1.8rem; width: 1px; background: var(--ink); transform-origin: top; transition: transform .4s var(--ease); transform: scaleY(.6); } .street li:hover::before { transform: none; background: var(--brass); width: 2px; }
+  }
+
+  .more { margin-top: 2.5rem; }
+  .why { display: grid; gap: 2.5rem; } .why .frame { aspect-ratio: 4 / 5; } .why dl { display: grid; gap: 2.1rem 2.5rem; margin-top: 2.5rem; } .why dt { font: 400 var(--t-s)/1.2 var(--serif); margin-bottom: .5rem; } .why dd { color: var(--slate-text); }
+  @media (min-width: 40rem) { .why dl { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 62rem) { .why { grid-template-columns: 5fr 7fr; column-gap: clamp(3rem, 6vw, 7rem); align-items: center; } .why dl { margin-top: 3.5rem; } }
+
+  .case { display: grid; gap: 1.75rem; } .case .frame { aspect-ratio: 4 / 3; } .case h3 a { text-decoration: none; } .case p { margin-top: 1rem; max-width: 46ch; } .lesson { font: 400 var(--t-s)/1.35 var(--serif); padding-top: 1rem; border-top: 1px solid var(--brass); } .case .go { display: inline-block; margin-top: 1.25rem; }
+  .pair { display: grid; gap: 2rem; margin-top: clamp(2.5rem, 5vw, 4.5rem); } .pair a { text-decoration: none; display: block; } .pair h3 { font-size: clamp(1.5rem, 2.1vw, 1.95rem); } .pair p { margin: .6rem 0 .9rem; color: var(--slate-text); }
+  @media (min-width: 62rem) { .case { grid-template-columns: 7fr 5fr; column-gap: clamp(2.5rem, 5vw, 5.5rem); align-items: end; } .pair { grid-template-columns: 1fr 1fr; column-gap: 2rem; } }
+
+  .folk { display: grid; gap: 1.75rem; margin-top: 1rem; } .folk > div { display: grid; gap: 1.25rem; justify-items: start; }
+  @media (min-width: 62rem) { .folk { grid-template-columns: 5fr 4fr; column-gap: 3rem; margin: 0; } }
+
+  .ruled { position: relative; } .ruled::before { content: ''; position: absolute; top: 0; inset-inline: var(--gut); height: 1px; background: var(--line); }
+  .reads { display: grid; gap: 2.5rem; } .reads a { text-decoration: none; display: block; } .big .frame { aspect-ratio: 3 / 2; margin-bottom: 1.5rem; } .reads p { margin-top: .6rem; max-width: 52ch; }
+  .reads li { padding-block: 1.6rem; border-top: 1px solid var(--line); } .reads li h3 { font-size: clamp(1.4rem, 1.9vw, 1.8rem); } .reads a:hover h3 { text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+  @media (min-width: 62rem) { .reads { grid-template-columns: 7fr 5fr; column-gap: clamp(2.5rem, 5vw, 5.5rem); } .reads li:first-child { border-top: 0; padding-top: 0; } }
+  .fh { margin-bottom: 2.5rem; } @media (max-width: 61.99rem) { .fh { margin-top: 1rem; } }
+</style>

@@ -1,0 +1,9 @@
+---
+import Base from './Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Draft from '../components/Draft.astro';
+interface Props { title: string; description: string; lead: string; }
+const { title, description, lead } = Astro.props;
+---
+<Base title={title} description={description}><PageHead label="Policies" title={title} lead={lead}><div class="d"><Draft>Draft text for a showcase website. The firm should have it reviewed before launch.</Draft></div></PageHead><div class="wrap split end"><div></div><div class="prose"><slot /></div></div></Base>
+<style>.d { margin-top: 1.75rem; } .end { padding-bottom: var(--band); } .prose { font-size: 1.0625rem; }</style>

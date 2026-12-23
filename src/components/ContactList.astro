@@ -1,0 +1,15 @@
+---
+// Every contact method comes from src/data/site.ts. Empty values show as "to be added".
+import { site } from '../data/site';
+const { email, phone, whatsapp, address } = site.contact;
+const rows = [
+  { name: 'Email', value: email, href: `mailto:${email}` },
+  { name: 'Phone', value: phone, href: `tel:${phone.replace(/[^+\d]/g, '')}` },
+  ...(whatsapp ? [{ name: 'WhatsApp', value: `+${whatsapp}`, href: `https://wa.me/${whatsapp}` }] : []),
+  ...(address ? [{ name: 'Office', value: address, href: '' }] : []),
+];
+---
+<dl>{rows.map((r) => <div><dt>{r.name}</dt><dd>{r.value ? (r.href ? <a href={r.href}>{r.value}</a> : r.value) : <span>To be added</span>}</dd></div>)}</dl>
+<style>
+  dl { display: grid; gap: .35rem; } div { display: flex; gap: 1rem; } dt { width: 5.5rem; flex: none; opacity: .78; } dd { overflow-wrap: anywhere; }
+</style>

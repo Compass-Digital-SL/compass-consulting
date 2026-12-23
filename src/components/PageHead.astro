@@ -1,0 +1,10 @@
+---
+interface Props { label: string; title: string; lead?: string; }
+const { label, title, lead } = Astro.props;
+---
+<div class="wrap ph"><p class="label">{label}</p><div><h1>{title}</h1>{lead && <p class="lead">{lead}</p>}<slot /></div></div>
+<style>
+  .ph { padding-block: clamp(3rem, 6.5vw, 6.5rem) clamp(2.5rem, 5vw, 4.5rem); display: grid; gap: 1rem; }
+  h1 { font-size: clamp(2.7rem, 6vw, 5.75rem); max-width: 15ch; } .lead { margin-top: 1.6rem; max-width: 46ch; }
+  @media (min-width: 62rem) { .ph { grid-template-columns: 3fr 9fr; column-gap: 2rem; } .label { padding-top: 1.1em; } }
+</style>

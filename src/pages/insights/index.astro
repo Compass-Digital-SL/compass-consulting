@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Pic from '../../components/Pic.astro';
+import Talk from '../../components/Talk.astro';
+import { minutes, longDate } from '../../scripts/article';
+const posts = (await getCollection('insights')).sort((a, b) => Number(b.data.lead) - Number(a.data.lead) || +b.data.date - +a.data.date);
+---
+<Base title="Insights" description="Short, practical articles on strategy, operations, decisions and change for owners and leadership teams." image="crossing" imageAlt={posts[0].data.alt}>
+  <PageHead label="Insights" title="Short reads for difficult weeks" lead="One idea at a time, written so that you can use it without calling us." />
+  <ul class="wrap">{posts.map((p, i) => (
+    <li class:list={{ first: i === 0 }}><a class="zoom" href={`/insights/${p.id}/`}><div class="frame"><Pic name={p.data.image} alt={p.data.alt} sizes={i ? '(min-width: 62rem) 30vw, 92vw' : '(min-width: 62rem) 60vw, 92vw'} eager={i === 0} /></div><div><h2>{p.data.title}</h2><p>{p.data.summary}</p><p class="small quiet">{p.data.category}, {minutes(p.body)} minute read, <time datetime={p.data.date.toISOString()}>{longDate(p.data.date)}</time></p></div></a></li>))}</ul>
+  <Talk />
+</Base>
+<style>
+  ul { display: grid; gap: 3rem 2rem; padding-bottom: var(--band); } a { display: grid; gap: 1.4rem; text-decoration: none; } .frame { aspect-ratio: 3 / 2; } h2 { font-size: clamp(1.5rem, 2.1vw, 2rem); } .first h2 { font-size: var(--t-l); } p { margin-top: .75rem; max-width: 50ch; }
+  a:hover h2 { text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 1px; text-underline-offset: .16em; }
+  @media (min-width: 62rem) { ul { grid-template-columns: repeat(3, 1fr); row-gap: 5rem; } .first { grid-column: 1 / -1; } .first a { grid-template-columns: 7fr 5fr; column-gap: clamp(2.5rem, 5vw, 5.5rem); align-items: end; } }
+</style>

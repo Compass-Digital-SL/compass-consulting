@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Pic from '../components/Pic.astro';
+import Fix from '../components/Fix.astro';
+import Talk from '../components/Talk.astro';
+import Draft from '../components/Draft.astro';
+---
+<Base title="Our approach" description="A five-stage consulting method: discover, diagnose, strategise, execute and evaluate. What happens at each stage, what we need from you and what you are left with." image="crossing" imageAlt="Plaster model of three beams crossing over a brass sphere">
+  <PageHead label="Our approach" title="Find the position, then set the course" lead="Good advice given from the wrong starting point is still wrong. So we spend real effort on where you are before we talk about where to go." />
+  <section class="wrap three" aria-label="The idea">
+    <div class="frame unveil"><Pic name="basin" alt="Plaster model of a stepped square basin seen from above with a brass sphere near its centre" sizes="(min-width: 62rem) 52vw, 92vw" eager /></div>
+    <div><h2>Three lines, one position</h2><p>A navigator who can see three landmarks can work out where the ship is. One line gives a direction. Two give a guess. The third shows whether the guess is any good.</p>
+      <dl><div><dt>Numbers</dt><dd>What happened, and what it cost.</dd></div><div><dt>People</dt><dd>Why it happened, from those who were there.</dd></div><div><dt>Market</dt><dd>Whether it matters to anyone who pays you.</dd></div></dl></div>
+  </section>
+  <section class="band dark" aria-labelledby="five"><div class="wrap"><div class="head"><p class="label">The five stages</p><div><h2 id="five">From first conversation to next heading</h2></div></div><Fix full />
+    <Draft>An illustrative method from the project brief. The firm should adapt it to the way it really delivers work.</Draft></div></section>
+  <section class="band wrap split" aria-labelledby="work"><h2 class="label" id="work">Working together</h2>
+    <div class="terms"><div><h3>What we ask of you</h3><ul><li>One person who can make the decision</li><li>Time with the people who do the work</li><li>The figures you have, not perfect ones</li><li>Permission to disagree with you</li></ul></div><div><h3>What you can ask of us</h3><ul><li>Plain language, in writing</li><li>A scope with a beginning and an end</li><li>To hear bad news early and in person</li><li>To be told when you do not need us</li></ul></div></div></section>
+  <Talk />
+</Base>
+<style>
+  .three { display: grid; gap: 2.5rem; padding-bottom: var(--band); } .three .frame { aspect-ratio: 4 / 3; } .three p { margin-top: 1.25rem; max-width: 46ch; } dl { margin-top: 1.75rem; } dl div { display: flex; gap: 1.5rem; padding-block: .9rem; border-top: 1px solid var(--line); } dt { font: 400 var(--t-s)/1.2 var(--serif); width: 6.5rem; flex: none; }
+  .label { font-family: var(--sans); line-height: 1.5; letter-spacing: 0; } .terms { display: grid; gap: 2.5rem; } .terms li { padding-block: .95rem; border-top: 1px solid var(--line); } .terms ul { margin-top: 1.4rem; } @media (max-width: 61.99rem) { h2.label { margin-bottom: 1.5rem; } }
+  @media (min-width: 48rem) { .terms { grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 5vw, 5rem); } } @media (min-width: 62rem) { .three { grid-template-columns: 7fr 5fr; column-gap: clamp(3rem, 6vw, 7rem); align-items: center; } }
+</style>

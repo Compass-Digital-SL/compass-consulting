@@ -1,0 +1,72 @@
+---
+import '../styles/global.css';
+import caslon from '@fontsource-variable/libre-caslon-condensed/files/libre-caslon-condensed-latin-wght-normal.woff2?url';
+import hanken from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
+import { getImage } from 'astro:assets';
+import { render } from '../scripts/renders';
+import { site } from '../data/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string; description: string; image?: string; imageAlt?: string; type?: 'website' | 'article';
+  trail?: { name: string; href: string }[]; noindex?: boolean; published?: Date;
+}
+const { title, description, image = 'hero', imageAlt = 'Plaster model of a stair rising to a tall opening, with a brass sphere on one step', type = 'website', trail = [], noindex = false, published } = Astro.props;
+const full = title.includes(site.name) ? title : `${title} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = await getImage({ src: render(image), width: 1200, height: 630, fit: 'cover', position: 'right', format: 'jpg', quality: 82 });
+const ogUrl = new URL(og.src, Astro.site).href;
+const crumbs = [{ name: 'Home', href: '/' }, ...trail];
+// Only what is true of a showcase site: no Organization, address, rating or review markup.
+const data = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: Astro.site!.href },
+  ...(trail.length ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, Astro.site).href })) }] : []),
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Inline so the browser knows about page transitions before any stylesheet arrives */}
+    <style is:inline>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#F5F3ED" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={caslon} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={hanken} as="font" type="font/woff2" crossorigin />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {data.map((d) => <script is:inline type="application/ld+json" set:html={JSON.stringify(d)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      {trail.length > 1 && (
+        <nav class="wrap crumbs" aria-label="Breadcrumb"><ol>{crumbs.map((c, i) => <li>{i < crumbs.length - 1 ? <a href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}</li>)}</ol></nav>
+      )}
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+<style>
+  main:focus { outline: none; }
+  .crumbs { padding-top: 1.75rem; font-size: .9375rem; color: var(--slate-text); }
+  ol { display: flex; flex-wrap: wrap; } li + li::before { content: '/'; margin-inline: .6rem; color: var(--slate); }
+  a { text-decoration: none; padding-block: .3rem; } a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .25em; }
+</style>
